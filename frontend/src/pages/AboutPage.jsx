@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
+const IMG_NETWORK = "/images/about-network.webp";
+const IMG_CHEST = "/images/about-chest.webp";
+
 function Reveal({ children, delay = 0 }) {
   return (
     <motion.div
@@ -21,6 +24,14 @@ function SectionTitle({ eyebrow, title, accent }) {
       <h2 className="font-display mt-3 text-2xl tracking-tight text-text sm:text-3xl">
         {title} {accent && <span className="text-gradient">{accent}</span>}
       </h2>
+    </div>
+  );
+}
+
+function BannerImage({ src, alt, eager = false }) {
+  return (
+    <div className="glow-accent relative overflow-hidden rounded-2xl border border-border-strong">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
     </div>
   );
 }
@@ -119,12 +130,19 @@ export function AboutPage() {
             number.
           </p>
         </div>
+        <div className="mt-12">
+          <BannerImage
+            src={IMG_NETWORK}
+            alt="Glowing network of connected nodes on a dark blue background"
+            eager
+          />
+        </div>
       </Reveal>
 
       {/* How it works */}
       <section>
         <Reveal>
-          <SectionTitle eyebrow="How it works"/>
+          <SectionTitle eyebrow="How it works" title="From upload to" accent="explanation" />
         </Reveal>
         <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
@@ -139,10 +157,21 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Chest image */}
+      <Reveal>
+        <BannerImage
+          src={IMG_CHEST}
+          alt="Glowing wireframe of a human chest with a network of nodes over it"
+        />
+        <p className="mx-auto mt-5 max-w-xl text-center text-[15px] leading-relaxed text-text-dim">
+          Every scan is read by the model, and every result can be inspected.
+        </p>
+      </Reveal>
+
       {/* Metrics */}
       <section>
         <Reveal>
-          <SectionTitle eyebrow="Measured results" />
+          <SectionTitle eyebrow="Measured results" title="Honest numbers, not just" accent="accuracy" />
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {METRICS.map((m, i) => (
@@ -165,7 +194,7 @@ export function AboutPage() {
       {/* Roles */}
       <section>
         <Reveal>
-          <SectionTitle eyebrow="Two views"/>
+          <SectionTitle eyebrow="Two views" title="Built for two kinds of" accent="users" />
         </Reveal>
         <div className="grid gap-4 md:grid-cols-2">
           {ROLES.map((r, i) => (
@@ -186,7 +215,7 @@ export function AboutPage() {
         </Reveal>
         <div className="space-y-3">
           {BUILD.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.01}>
+            <Reveal key={b.title} delay={i * 0.05}>
               <div className="glass flex gap-4 rounded-xl p-6">
                 <span className="pt-0.5 font-mono text-xs text-accent">
                   {String(i + 1).padStart(2, "0")}
@@ -227,10 +256,6 @@ export function AboutPage() {
               Get started
             </Link>
           </div>
-          <p className="mx-auto mt-6 max-w-xl text-xs leading-relaxed text-text-dim">
-            RadiantXAI is a research and educational project. It is not a medical device and is
-            not intended for diagnosis or treatment decisions.
-          </p>
         </div>
       </Reveal>
     </div>
