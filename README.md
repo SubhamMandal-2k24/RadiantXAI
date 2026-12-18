@@ -1,10 +1,10 @@
-# RadiantXAI (GlassBox Med)
+# RadiantXAI: An Explainable Deep Learning System for Medical Image Diagnostics using Grad-CAM
 
 RadiantXAI is a chest X-ray analysis system that tells you what it thinks is in the image and also shows where it looked. It classifies 14 thoracic pathologies from the NIH ChestX-ray14 dataset, draws a Grad-CAM heatmap over the region that drove the prediction, and, unlike most projects of this kind, I measured how well those heatmaps actually line up with radiologist-drawn boxes instead of just showing a pretty overlay.
 
 I built the whole thing myself: the training pipeline, the evaluation work, a FastAPI backend with authentication, and a React frontend.
 
-> **Not a medical device.** This is a research and portfolio project. It must not be used for diagnosis or any clinical decision.
+> **Not a medical device.** This is a research and portfolio project.
 
 ## What it does
 
