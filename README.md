@@ -1,4 +1,4 @@
-# RadiantXAI: An Explainable Deep Learning System for Medical Image Diagnostics using Grad-CAM
+# RadiantXAI: Explainable Chest X-Ray Classification with Grad-CAM
 
 RadiantXAI is a chest X-ray analysis system that tells you what it thinks is in the image and also shows where it looked. It classifies 14 thoracic pathologies from the NIH ChestX-ray14 dataset, draws a Grad-CAM heatmap over the region that drove the prediction, and, unlike most projects of this kind, I measured how well those heatmaps actually line up with radiologist-drawn boxes instead of just showing a pretty overlay.
 
